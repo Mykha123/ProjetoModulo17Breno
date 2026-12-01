@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Painel principal</h1>
+<p class="muted">Sessão: {{ g.user['username'] }} ({{ g.user['role'] }})</p>
+<div class="stats">
+  <div class="stat"><strong>{{ stats.questoes }}</strong><span>Questões</span></div>
+  <div class="stat"><strong>{{ stats.exames }}</strong><span>Exames</span></div>
+  <div class="stat"><strong>{{ stats.alunos }}</strong><span>Alunos</span></div>
+  <div class="stat"><strong>{{ stats.submissoes }}</strong><span>Submissões</span></div>
+</div>
+<div class="actions">
+  <a class="btn primary" href="{{ url_for('questoes.nova') }}">Nova questão</a>
+  <a class="btn" href="{{ url_for('exames.novo') }}">Novo exame</a>
+  <a class="btn" href="{{ url_for('alunos.novo') }}">Novo aluno</a>
+</div>
+{% endblock %}

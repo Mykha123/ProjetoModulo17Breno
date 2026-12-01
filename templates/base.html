@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Gestão de Exames{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="{{ url_for('home.home') if g.user else url_for('provas.entrada') }}">Gestão de Exames</a>
+      {% if g.user %}
+      <nav>
+        <a href="{{ url_for('home.home') }}">Início</a>
+        <a href="{{ url_for('questoes.lista') }}">Questões</a>
+        <a href="{{ url_for('exames.lista') }}">Exames</a>
+        <a href="{{ url_for('alunos.lista') }}">Alunos</a>
+        <a href="{{ url_for('relatorios.index') }}">Relatórios</a>
+        <a href="{{ url_for('provas.entrada') }}">Modo aluno</a>
+        <a href="{{ url_for('auth.logout') }}">Sair</a>
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main class="container page">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
