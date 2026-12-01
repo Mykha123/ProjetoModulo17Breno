@@ -109,7 +109,7 @@ def init_db():
     db = get_db()
     db.executescript(SCHEMA)
 
-    # Contas iniciais criadas durante a execução da aplicação.
+   
     users = [
         ('admin', generate_password_hash('admin123'), 'admin'),
         ('operador', generate_password_hash('operador123'), 'operador'),
